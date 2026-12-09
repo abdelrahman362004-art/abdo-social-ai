@@ -12,10 +12,11 @@ This is a backend starter, not an already-connected TikTok account. Public posti
 2. Configure the exact redirect URL as the deployed `tiktok-connect` Edge Function URL with `?action=callback`.
 3. Request `user.info.basic` and `video.publish`; complete TikTok's app review/audit. Until approval, TikTok may restrict posts to private visibility.
 4. Run `supabase/tiktok_schema.sql` in the Supabase SQL Editor.
-5. Deploy both Edge Functions to the existing Supabase project.
+5. Deploy both Edge Functions to the existing Supabase project. The OAuth callback must accept TikTok's unauthenticated redirect, so deploy `tiktok-connect` with JWT verification disabled at the gateway; its `start` action validates the user's Supabase JWT itself. Keep JWT verification enabled for `tiktok-publish`.
 6. Set these secrets on the Supabase Edge Functions server only: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REDIRECT_URI`, `TIKTOK_STATE_SECRET`, `APP_ORIGIN`, plus Supabase's `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`.
-7. The signed-in owner calls `tiktok-connect?action=start`, then opens the returned `authorize_url` and approves access on TikTok.
-8. To request a post, call `tiktok-publish` with an owner JWT and JSON: `{"video_url":"https://your-verified-domain.example/video.mp4","title":"Caption","privacy_level":"SELF_ONLY"}`.
+7. Configure the TikTok redirect URI to exactly `https://iaewbcuxuocozhlpuafv.supabase.co/functions/v1/tiktok-connect?action=callback` (and register that exact value in TikTok Developer settings). The owner starts linking by POSTing to `https://iaewbcuxuocozhlpuafv.supabase.co/functions/v1/tiktok-connect?action=start` with a valid Supabase access token in the Authorization header.
+8. The signed-in owner calls `tiktok-connect?action=start`, then opens the returned `authorize_url` and approves access on TikTok.
+9. To request a post, call `tiktok-publish` with an owner JWT and JSON: `{"video_url":"https://your-verified-domain.example/video.mp4","title":"Caption","privacy_level":"SELF_ONLY"}`.
 
 ## Important limits and safety
 - TikTok requires the video URL domain to be verified for `PULL_FROM_URL`. This starter does not upload a local file.
