@@ -20,6 +20,7 @@
 <button class="nav" data-page="tasks" onclick="showPage('tasks',this)">المهام</button>
 <button class="nav" data-page="platforms" onclick="showPage('platforms',this)">المنصات</button>
 <button class="nav" data-page="wallet" onclick="showPage('wallet',this)">ABDO COIN</button>
+<button class="nav" data-page="owner" onclick="showPage('owner',this)">إدارة المالك</button>
 <button class="nav" data-page="settings" onclick="showPage('settings',this)">الإعدادات</button>
 </aside>
 <div class="content">
@@ -33,6 +34,28 @@
 <section id="tasks" class="page hide"><div class="panel"><h2>إدارة المهام</h2><div id="taskList"></div><h2 style="margin-top:18px">إنشاء مهمة</h2><input id="taskTitle" placeholder="عنوان المهمة"><select id="taskAssignee"></select><button onclick="addTask()">إضافة مهمة</button></div></section>
 <section id="platforms" class="page hide"><div class="panel"><h2>إدارة المنصات</h2><div class="item"><b>YouTube</b><p class="muted">غير متصل — يلزم ربط رسمي بحسابك.</p><span class="pill">غير مربوط</span></div><div class="item"><b>TikTok</b><p class="muted">غير متصل — يلزم ربط رسمي بحسابك.</p><span class="pill">غير مربوط</span></div><p class="muted">أي نشر فعلي لازم يتم من خلال واجهات المنصات الرسمية وبعد موافقتك.</p></div></section>
 <section id="wallet" class="page hide"><div class="panel"><h2>ABDO COIN (ABC)</h2><strong style="font-size:25px;color:#0b4da2">0 ABC</strong><p class="muted">نقاط افتراضية تجريبية فقط. لا يوجد شحن أو تحويل أو سحب أموال حقيقية.</p></div></section>
+<section id="owner" class="page hide">
+<div class="panel">
+<span class="pill">معاينة لوحة المالك</span>
+<h2 style="margin-top:10px">إدارة ABDO COIN والهدايا</h2>
+<div class="warn">هذه واجهة معاينة فقط. تسجيل الدخول الحالي تجريبي ويمكن تقليده؛ لذلك لن ننفّذ تحويلات أو نعرض صلاحيات مالك حقيقية قبل تفعيل تسجيل الدخول الآمن والتحقق من دور المالك من Supabase.</div>
+<div class="stats">
+<div class="stat"><small>حالة محفظة المالك</small><strong style="font-size:18px">غير مربوط</strong></div>
+<div class="stat"><small>رصيد المالك</small><strong style="font-size:18px">غير محدود*</strong></div>
+<div class="stat"><small>روابط الهدايا</small><strong style="font-size:18px">0</strong></div>
+</div>
+<p class="muted">*ميزة الرصيد غير المحدود تعني صلاحية إصدار نقاط افتراضية داخل النظام فقط، وليست أموالًا حقيقية.</p>
+<h2>تحويل نقاط افتراضية</h2>
+<label>معرّف حساب المستلم</label><input disabled placeholder="سيظهر بعد ربط حسابات المستخدمين">
+<label>عدد نقاط ABC</label><input disabled type="number" placeholder="مثال: 100">
+<button disabled>تنفيذ التحويل بعد التفعيل</button>
+<h2 style="margin-top:20px">إنشاء رابط هدية</h2>
+<label>قيمة الهدية بالنقاط</label><input disabled type="number" placeholder="مثال: 50 ABC">
+<label>عدد مرات الاستخدام</label><input disabled type="number" placeholder="مثال: 1">
+<button disabled>إنشاء رابط الهدية بعد التفعيل</button>
+<p class="muted">لن تعمل هذه الأدوات إلا بعد إنشاء حساب المالك والتحقق من صلاحياته وربط واجهة الموقع بدوال قاعدة البيانات.</p>
+</div>
+</section>
 <section id="settings" class="page hide"><div class="panel"><h2>إعدادات الحساب</h2><p id="accountEmail" class="muted"></p><p class="muted">معرّف الحساب التجريبي: ABDO-0001</p><button class="secondary" onclick="logout()">تسجيل الخروج</button></div></section>
 </div></section>
 </main><footer>ABDO SOCIAL AI · Demo v0.2</footer>
