@@ -4,6 +4,8 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Bundle
+import java.net.HttpURLConnection
+import java.net.URL
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
@@ -78,7 +80,9 @@ private fun AbdoWifiApp() {
             val result = withContext(Dispatchers.IO) { readGateway(context) }
             gateway = result?.first ?: "لم يتم اكتشاف بوابة الشبكة"
             connection = result?.second ?: "لا يوجد اتصال نشط أو تعذر قراءة البوابة"
-            model = selectedModel ?: if (result != null) "Huawei — اختر الموديل من القائمة" else "غير متاح"
+            val detected = result?.first?.let { withContext(Dispatchers.IO) { detectHuaweiModel(it) } }
+            model = selectedModel ?: detected ?: if (result != null) "لم يتم التعرف تلقائيًا — قد لا تعرض صفحة الراوتر الموديل" else "غير متاح"
+            if (detected != null && selectedModel == null) notice = "تم التعرف تلقائيًا على موديل الراوتر من صفحة الإدارة."
             delay(5000)
         }
     }
@@ -127,8 +131,8 @@ private fun AbdoWifiApp() {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text("عنوان البوابة: $gateway")
                             Text("نوع الاتصال: $connection")
-                            Text("الموديل: $model")
-                            OutlinedButton(onClick = { showModelPicker = true }) { Text("اختيار موديل الراوتر") }
+                            Text("الموديل المكتشف تلقائيًا: $model")
+                            OutlinedButton(onClick = { showModelPicker = true }) { Text("اختيار يدوي (احتياطي)") }
                             Text(notice, style = MaterialTheme.typography.bodySmall)
                         }
                     }
@@ -168,6 +172,38 @@ private fun AbdoWifiApp() {
             }
         }
     }
+}
+
+
+private fun detectHuaweiModel(gateway: String): String? {
+    val pages = listOf("/", "/html/index.html", "/index.html")
+    val pageText = buildString {
+        for (path in pages) {
+            var connection: HttpURLConnection? = null
+            try {
+                connection = (URL("http://$gateway$path").openConnection() as HttpURLConnection).apply {
+                    requestMethod = "GET"
+                    connectTimeout = 1800
+                    readTimeout = 1800
+                    instanceFollowRedirects = true
+                    setRequestProperty("User-Agent", "ABDO-WiFi-Manager/0.6")
+                }
+                if (connection.responseCode in 200..399) {
+                    append(connection.inputStream.bufferedReader().use { it.readText().take(180_000) })
+                }
+            } catch (_: Exception) {
+                // Some routers block unauthenticated status-page requests.
+            } finally {
+                connection?.disconnect()
+            }
+        }
+    }
+    if (pageText.isBlank()) return null
+    val normalized = pageText.replace("&nbsp;", " ").replace("&quot;", "\"")
+    return huaweiModels.firstOrNull { router ->
+        Regex("(?i)(?<![A-Z0-9])" + Regex.escape(router.model.substringBefore(" (")) + "(?![A-Z0-9])")
+            .containsMatchIn(normalized)
+    }?.model
 }
 
 @Suppress("DEPRECATION")
