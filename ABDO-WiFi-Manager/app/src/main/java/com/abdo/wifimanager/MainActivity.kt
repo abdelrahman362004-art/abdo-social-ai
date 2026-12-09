@@ -1,6 +1,8 @@
 package com.abdo.wifimanager
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Bundle
@@ -48,8 +50,6 @@ private val huaweiModels = listOf(
     RouterModel("WiFi / Mesh", "WiFi Mesh 7"), RouterModel("WiFi / Mesh", "WiFi Q2 Pro")
 )
 
-private data class DemoDevice(val name: String, val ip: String, val mac: String, val used: String)
-
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -66,15 +66,7 @@ private fun AbdoWifiApp() {
     var model by remember { mutableStateOf("لم يتم اختيار الموديل") }
     var selectedModel by remember { mutableStateOf<String?>(null) }
     var showModelPicker by remember { mutableStateOf(false) }
-    var packageGb by remember { mutableStateOf("200") }
-    var notice by remember { mutableStateOf("نسخة تجريبية — بيانات الأجهزة والاستهلاك أمثلة فقط") }
-    val devices = remember {
-        listOf(
-            DemoDevice("هاتف تجريبي 1", "192.168.8.101", "00:11:22:33:44:51", "4.2 GB"),
-            DemoDevice("كمبيوتر تجريبي", "192.168.8.102", "00:11:22:33:44:52", "12.5 GB"),
-            DemoDevice("هاتف تجريبي 2", "192.168.8.103", "00:11:22:33:44:53", "1.7 GB")
-        )
-    }
+    var notice by remember { mutableStateOf("نسخة أولية: اكتشاف البوابة وفتح صفحة إدارة الراوتر") }
     LaunchedEffect(Unit) {
         while (true) {
             val result = withContext(Dispatchers.IO) { readGateway(context) }
@@ -138,28 +130,23 @@ private fun AbdoWifiApp() {
                     }
                 }
                 item {
-                    Text("إعدادات الباقة", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    OutlinedTextField(
-                        value = packageGb,
-                        onValueChange = { packageGb = it.filter(Char::isDigit) },
-                        label = { Text("حجم الباقة بالجيجابايت") },
-                        singleLine = true
-                    )
-                    Button(onClick = { notice = "تم حفظ الإعداد محليًا في هذه النسخة التجريبية." }) {
-                        Text("حفظ")
+                    Text("إدارة الراوتر", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    Card(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("افتح صفحة الإدارة الرسمية للراوتر لتسجيل الدخول وإدارة الإعدادات.")
+                            Button(onClick = { openRouterAdmin(context, gateway) }, enabled = gateway.matches(Regex("""\d{1,3}(\.\d{1,3}){3}"""))) {
+                                Text("فتح صفحة الراوتر")
+                            }
+                            Text("التطبيق لا يطلب كلمة مرور الراوتر ولا يخزنها.", style = MaterialTheme.typography.bodySmall)
+                        }
                     }
                 }
                 item {
-                    Text("الأجهزة (بيانات توضيحية)", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                }
-                items(devices) { device ->
+                    Text("الأجهزة المتصلة", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                     Card(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                            Text(device.name, fontWeight = FontWeight.Bold)
-                            Text("IP: ${device.ip}")
-                            Text("MAC: ${device.mac}")
-                            Text("استهلاك تجريبي: ${device.used}")
-                            Text("حد الاستهلاك والفصل التلقائي غير متصلين بالراوتر في هذه النسخة.", style = MaterialTheme.typography.bodySmall)
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text("لم يتم جلب قائمة الأجهزة من الراوتر بعد.")
+                            Text("قائمة الأجهزة واستهلاك كل جهاز والحظر التلقائي ستظهر فقط بعد توصيل واجهة الإدارة المناسبة لموديل الراوتر وإصدار Firmware.", style = MaterialTheme.typography.bodySmall)
                         }
                     }
                 }
@@ -225,4 +212,12 @@ private fun readGateway(context: Context): Pair<String, String>? {
     } catch (_: Exception) {
         null
     }
+}
+
+
+private fun openRouterAdmin(context: Context, gateway: String) {
+    if (!gateway.matches(Regex("""\d{1,3}(\.\d{1,3}){3}"""))) return
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("http://$gateway"))
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(intent) }
 }
