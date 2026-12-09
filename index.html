@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABDO SOCIAL AI</title>
+<style>
+:root{font-family:system-ui,Tahoma,Arial;color:#10233f;background:#f3f7fc}*{box-sizing:border-box}body{margin:0}.top{background:#0b4da2;color:white;padding:24px 18px}.top h1{margin:0;font-size:25px}.top p{margin:8px 0 0;color:#dceaff}.wrap{max-width:960px;margin:22px auto;padding:0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:white;border:1px solid #dce6f3;border-radius:15px;padding:18px;box-shadow:0 4px 16px #153b6710}.card h2{margin:0 0 8px;color:#0b4da2;font-size:18px}.muted{color:#60738c;font-size:14px;line-height:1.7}.pill{display:inline-block;background:#e8f1ff;color:#1456a0;padding:5px 10px;border-radius:20px;font-size:12px}button{border:0;background:#1261bd;color:white;padding:11px 16px;border-radius:10px;font:inherit;cursor:pointer}input{width:100%;padding:12px;border:1px solid #cbd8e8;border-radius:10px;margin:7px 0 12px;font:inherit}.notice{background:#fff8e6;border:1px solid #f1d99b;padding:13px;border-radius:12px;margin:16px 0;color:#6b5014}.hide{display:none}footer{text-align:center;color:#718096;padding:24px;font-size:12px}
+</style>
+</head>
+<body>
+<header class="top"><h1>ABDO SOCIAL AI</h1><p>لوحة إدارة منصات التواصل الاجتماعي</p></header>
+<main class="wrap">
+<div class="notice">نسخة تجريبية أولية: تسجيل الحسابات والبيانات هنا محلي على هذا الجهاز فقط. لا يوجد اتصال فعلي بـ YouTube أو TikTok أو نظام دفع.</div>
+<section class="card" id="login"><h2>إنشاء حساب تجريبي / دخول</h2><label>البريد الإلكتروني</label><input id="email" type="email" placeholder="name@example.com"><button onclick="enter()">دخول تجريبي</button><p class="muted">لا تدخل كلمة مرور أو بيانات حساسة في النسخة التجريبية.</p></section>
+<section id="dashboard" class="hide">
+<div class="card" style="margin-bottom:14px"><span class="pill">حساب تجريبي</span><h2 id="welcome"></h2><p class="muted">معرّف الحساب: <b id="uid"></b></p><p>الرصيد التجريبي: <b>0 ABC</b></p></div>
+<div class="grid">
+<div class="card"><h2>YouTube</h2><p class="muted">أفكار محتوى، خطة نشر، ومتابعة المهام.</p></div>
+<div class="card"><h2>TikTok</h2><p class="muted">أفكار فيديوهات وسيناريوهات قصيرة.</p></div>
+<div class="card"><h2>فريق العمل</h2><p class="muted">مدير عام، صناعة محتوى، مونتاج، وتحليل.</p></div>
+<div class="card"><h2>ABDO COIN</h2><p class="muted">نقاط افتراضية للعرض فقط، دون شحن أو سحب أموال.</p></div>
+</div>
+</section>
+</main><footer>ABDO SOCIAL AI · Demo v0.1</footer>
+<script>
+function enter(){const e=document.getElementById('email').value.trim();if(!e||!e.includes('@')){alert('اكتب بريدًا إلكترونيًا صحيحًا');return}let id=localStorage.getItem('abdo_demo_id');if(!id){id='ABDO-0001';localStorage.setItem('abdo_demo_id',id)}document.getElementById('welcome').textContent='أهلًا بك';document.getElementById('uid').textContent=id;document.getElementById('login').classList.add('hide');document.getElementById('dashboard').classList.remove('hide')}
+</script>
+</body></html>
