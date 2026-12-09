@@ -19,6 +19,33 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
+
+private data class RouterModel(val category: String, val model: String)
+private val huaweiModels = listOf(
+    RouterModel("ADSL / VDSL", "DG8045"), RouterModel("ADSL / VDSL", "DG8245V"),
+    RouterModel("ADSL / VDSL", "HG531 V1"), RouterModel("ADSL / VDSL", "HG532e"),
+    RouterModel("ADSL / VDSL", "HG532n"), RouterModel("ADSL / VDSL", "HG630 V2"),
+    RouterModel("ADSL / VDSL", "HG633"), RouterModel("ADSL / VDSL", "HG658 V2"),
+    RouterModel("ADSL / VDSL", "HG659"), RouterModel("ADSL / VDSL", "DN8245V"),
+    RouterModel("ADSL / VDSL", "DN8245W"),
+    RouterModel("Fiber / ONT", "HG8245H"), RouterModel("Fiber / ONT", "HG8245Q2"),
+    RouterModel("Fiber / ONT", "HG8245W5"), RouterModel("Fiber / ONT", "HG8145V5"),
+    RouterModel("Fiber / ONT", "HG8546M"), RouterModel("Fiber / ONT", "EG8141A5"),
+    RouterModel("Fiber / ONT", "EG8145V5"), RouterModel("Fiber / ONT", "EG8247H5"),
+    RouterModel("4G / 4G+ CPE", "B310s-927"), RouterModel("4G / 4G+ CPE", "B311-221"),
+    RouterModel("4G / 4G+ CPE", "B315s-22"), RouterModel("4G / 4G+ CPE", "B525s-23a"),
+    RouterModel("4G / 4G+ CPE", "B535-232"), RouterModel("4G / 4G+ CPE", "B618s-22d"),
+    RouterModel("4G / 4G+ CPE", "B818-263"),
+    RouterModel("5G CPE", "H112-370 (5G CPE Pro)"), RouterModel("5G CPE", "H122-373 (5G CPE Pro 2)"),
+    RouterModel("5G CPE", "H138-380 (5G CPE Pro 3)"), RouterModel("5G CPE", "H155-381 (5G CPE 5)"),
+    RouterModel("MiFi 4G", "E5573"), RouterModel("MiFi 4G", "E5577"),
+    RouterModel("MiFi 4G", "E5785"), RouterModel("MiFi 4G", "E5788"),
+    RouterModel("MiFi 5G", "E6878-370"),
+    RouterModel("WiFi / Mesh", "WiFi AX2"), RouterModel("WiFi / Mesh", "WiFi AX3"),
+    RouterModel("WiFi / Mesh", "WiFi BE3"), RouterModel("WiFi / Mesh", "WiFi Mesh 3"),
+    RouterModel("WiFi / Mesh", "WiFi Mesh 7"), RouterModel("WiFi / Mesh", "WiFi Q2 Pro")
+)
+
 private data class DemoDevice(val name: String, val ip: String, val mac: String, val used: String)
 
 class MainActivity : ComponentActivity() {
@@ -34,7 +61,9 @@ private fun AbdoWifiApp() {
     val context = LocalContext.current
     var gateway by remember { mutableStateOf("جارٍ اكتشاف الراوتر...") }
     var connection by remember { mutableStateOf("جارٍ فحص الاتصال") }
-    var model by remember { mutableStateOf("غير معروف حتى الآن") }
+    var model by remember { mutableStateOf("لم يتم اختيار الموديل") }
+    var selectedModel by remember { mutableStateOf<String?>(null) }
+    var showModelPicker by remember { mutableStateOf(false) }
     var packageGb by remember { mutableStateOf("200") }
     var notice by remember { mutableStateOf("نسخة تجريبية — بيانات الأجهزة والاستهلاك أمثلة فقط") }
     val devices = remember {
@@ -49,10 +78,36 @@ private fun AbdoWifiApp() {
             val result = withContext(Dispatchers.IO) { readGateway(context) }
             gateway = result?.first ?: "لم يتم اكتشاف بوابة الشبكة"
             connection = result?.second ?: "لا يوجد اتصال نشط أو تعذر قراءة البوابة"
-            model = if (result != null) "Huawei — لم يتم تأكيد الموديل" else "غير متاح"
+            model = selectedModel ?: if (result != null) "Huawei — اختر الموديل من القائمة" else "غير متاح"
             delay(5000)
         }
     }
+
+    if (showModelPicker) {
+        AlertDialog(
+            onDismissRequest = { showModelPicker = false },
+            title = { Text("اختار موديل Huawei") },
+            text = {
+                LazyColumn(modifier = Modifier.heightIn(max = 420.dp)) {
+                    items(huaweiModels) { router ->
+                        TextButton(onClick = {
+                            selectedModel = router.model
+                            model = router.model
+                            showModelPicker = false
+                            notice = "تم اختيار " + router.model + ". اختيار الموديل لا يعني أن التحكم الفعلي مدعوم بعد."
+                        }, modifier = Modifier.fillMaxWidth()) {
+                            Column(Modifier.fillMaxWidth()) {
+                                Text(router.model, fontWeight = FontWeight.SemiBold)
+                                Text(router.category, style = MaterialTheme.typography.labelSmall)
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { showModelPicker = false }) { Text("إغلاق") } }
+        )
+    }
+
     MaterialTheme(colorScheme = darkColorScheme()) {
         Scaffold(topBar = {
             TopAppBar(title = {
@@ -73,6 +128,7 @@ private fun AbdoWifiApp() {
                             Text("عنوان البوابة: $gateway")
                             Text("نوع الاتصال: $connection")
                             Text("الموديل: $model")
+                            OutlinedButton(onClick = { showModelPicker = true }) { Text("اختيار موديل الراوتر") }
                             Text(notice, style = MaterialTheme.typography.bodySmall)
                         }
                     }
