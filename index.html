@@ -4,25 +4,53 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ABDO SOCIAL AI</title>
 <style>
-:root{font-family:system-ui,Tahoma,Arial;color:#10233f;background:#f3f7fc}*{box-sizing:border-box}body{margin:0}.top{background:#0b4da2;color:white;padding:24px 18px}.top h1{margin:0;font-size:25px}.top p{margin:8px 0 0;color:#dceaff}.wrap{max-width:960px;margin:22px auto;padding:0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:white;border:1px solid #dce6f3;border-radius:15px;padding:18px;box-shadow:0 4px 16px #153b6710}.card h2{margin:0 0 8px;color:#0b4da2;font-size:18px}.muted{color:#60738c;font-size:14px;line-height:1.7}.pill{display:inline-block;background:#e8f1ff;color:#1456a0;padding:5px 10px;border-radius:20px;font-size:12px}button{border:0;background:#1261bd;color:white;padding:11px 16px;border-radius:10px;font:inherit;cursor:pointer}input{width:100%;padding:12px;border:1px solid #cbd8e8;border-radius:10px;margin:7px 0 12px;font:inherit}.notice{background:#fff8e6;border:1px solid #f1d99b;padding:13px;border-radius:12px;margin:16px 0;color:#6b5014}.hide{display:none}footer{text-align:center;color:#718096;padding:24px;font-size:12px}
+:root{font-family:system-ui,Tahoma,Arial;color:#14243b;background:#f3f7fc}*{box-sizing:border-box}body{margin:0}.top{background:linear-gradient(120deg,#073b82,#1474d4);color:#fff;padding:20px}.topin{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.top h1{font-size:22px;margin:0}.top p{margin:5px 0 0;color:#d9eaff;font-size:13px}.wrap{max-width:1100px;margin:22px auto;padding:0 14px}.layout{display:grid;grid-template-columns:220px 1fr;gap:16px}.side,.panel,.stat{background:white;border:1px solid #dce6f3;border-radius:15px;box-shadow:0 4px 18px #173e6810}.side{padding:12px;height:max-content}.nav{width:100%;display:block;text-align:right;background:transparent;color:#29415f;margin:3px 0;padding:11px;border-radius:9px}.nav.active,.nav:hover{background:#eaf2ff;color:#0757b0}.content{min-width:0}.panel{padding:18px;margin-bottom:14px}.panel h2{font-size:18px;margin:0 0 12px;color:#0b4da2}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.stat{padding:15px}.stat small{color:#718096}.stat strong{display:block;font-size:23px;margin-top:5px;color:#0b4da2}.muted{color:#667991;font-size:13px;line-height:1.7}.pill{display:inline-block;background:#e9f2ff;color:#1456a0;padding:4px 9px;border-radius:20px;font-size:12px}button{border:0;background:#1261bd;color:white;padding:10px 14px;border-radius:9px;font:inherit;cursor:pointer}button.secondary{background:#eaf2ff;color:#1456a0}input,textarea,select{width:100%;padding:11px;border:1px solid #cbd8e8;border-radius:9px;margin:6px 0 12px;font:inherit;background:#fff}textarea{min-height:75px;resize:vertical}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.item{padding:12px 0;border-bottom:1px solid #edf1f7}.item:last-child{border:0}.hide{display:none!important}.warn{background:#fff8e6;border:1px solid #f1d99b;color:#705316;padding:12px;border-radius:11px;margin-bottom:14px;font-size:13px}.chatlog{height:220px;overflow:auto;background:#f6f9fd;border:1px solid #e2eaf4;border-radius:10px;padding:10px;margin:10px 0}.bubble{background:#e6f0ff;border-radius:12px;padding:9px 12px;margin:6px 0;max-width:85%;font-size:14px}.bubble.me{background:#e8f7ef;margin-right:auto}.tag{font-size:12px;color:#64748b}footer{text-align:center;color:#8492a6;padding:20px;font-size:12px}@media(max-width:700px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr 1fr}.topin{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-<header class="top"><h1>ABDO SOCIAL AI</h1><p>لوحة إدارة منصات التواصل الاجتماعي</p></header>
+<header class="top"><div class="topin"><div><h1>ABDO SOCIAL AI</h1><p>لوحة إدارة منصات التواصل الاجتماعي</p></div><span class="pill">نسخة تجريبية · المدير</span></div></header>
 <main class="wrap">
-<div class="notice">نسخة تجريبية أولية: تسجيل الحسابات والبيانات هنا محلي على هذا الجهاز فقط. لا يوجد اتصال فعلي بـ YouTube أو TikTok أو نظام دفع.</div>
-<section class="card" id="login"><h2>إنشاء حساب تجريبي / دخول</h2><label>البريد الإلكتروني</label><input id="email" type="email" placeholder="name@example.com"><button onclick="enter()">دخول تجريبي</button><p class="muted">لا تدخل كلمة مرور أو بيانات حساسة في النسخة التجريبية.</p></section>
-<section id="dashboard" class="hide">
-<div class="card" style="margin-bottom:14px"><span class="pill">حساب تجريبي</span><h2 id="welcome"></h2><p class="muted">معرّف الحساب: <b id="uid"></b></p><p>الرصيد التجريبي: <b>0 ABC</b></p></div>
-<div class="grid">
-<div class="card"><h2>YouTube</h2><p class="muted">أفكار محتوى، خطة نشر، ومتابعة المهام.</p></div>
-<div class="card"><h2>TikTok</h2><p class="muted">أفكار فيديوهات وسيناريوهات قصيرة.</p></div>
-<div class="card"><h2>فريق العمل</h2><p class="muted">مدير عام، صناعة محتوى، مونتاج، وتحليل.</p></div>
-<div class="card"><h2>ABDO COIN</h2><p class="muted">نقاط افتراضية للعرض فقط، دون شحن أو سحب أموال.</p></div>
-</div>
+<div class="warn">تنبيه: دي لوحة تجريبية للعرض على جهازك. الموظفون والرسائل والمهام بيانات تجريبية محفوظة محليًا، ومفيش اتصال فعلي بالذكاء الاصطناعي أو YouTube أو TikTok أو دفع إلكتروني.</div>
+<section id="login" class="panel"><h2>دخول تجريبي للمدير</h2><label>البريد الإلكتروني</label><input id="email" type="email" placeholder="اكتب بريدك الإلكتروني"><button onclick="enter()">دخول</button><p class="muted">لا تدخل كلمة مرور أو بيانات حساسة هنا.</p></section>
+<section id="app" class="layout hide">
+<aside class="side">
+<button class="nav active" data-page="home" onclick="showPage('home',this)">الرئيسية</button>
+<button class="nav" data-page="staff" onclick="showPage('staff',this)">الموظفون</button>
+<button class="nav" data-page="chat" onclick="showPage('chat',this)">المحادثات</button>
+<button class="nav" data-page="tasks" onclick="showPage('tasks',this)">المهام</button>
+<button class="nav" data-page="platforms" onclick="showPage('platforms',this)">المنصات</button>
+<button class="nav" data-page="wallet" onclick="showPage('wallet',this)">ABDO COIN</button>
+<button class="nav" data-page="settings" onclick="showPage('settings',this)">الإعدادات</button>
+</aside>
+<div class="content">
+<section id="home" class="page">
+<div class="panel"><span class="pill">لوحة المدير العام</span><h2 style="margin-top:10px">أهلًا بيك في ABDO SOCIAL AI</h2><p class="muted">من هنا تقدر تتابع فريق العمل والمهام التجريبية.</p></div>
+<div class="stats"><div class="stat"><small>الموظفون</small><strong id="staffCount">3</strong></div><div class="stat"><small>المهام المفتوحة</small><strong id="taskCount">2</strong></div><div class="stat"><small>طلبات المراجعة</small><strong>0</strong></div></div>
+<div class="panel"><h2>ملخص النظام</h2><p class="muted">YouTube: غير مربوط · TikTok: غير مربوط · النشر: يحتاج موافقة المدير بعد إعداد الربط الرسمي.</p></div>
 </section>
-</main><footer>ABDO SOCIAL AI · Demo v0.1</footer>
+<section id="staff" class="page hide"><div class="panel"><h2>فريق العمل</h2><div id="staffList"></div><h2 style="margin-top:18px">إضافة موظف تجريبي</h2><input id="newName" placeholder="اسم الموظف"><select id="newRole"><option>صناعة المحتوى</option><option>المونتاج</option><option>إدارة YouTube</option><option>إدارة TikTok</option><option>التحليل والتقارير</option></select><button onclick="addStaff()">إضافة</button></div></section>
+<section id="chat" class="page hide"><div class="panel"><h2>محادثة الموظفين</h2><label>اختار الموظف</label><select id="chatWho" onchange="renderChat()"></select><div id="chatlog" class="chatlog"></div><textarea id="chatText" placeholder="اكتب رسالة تجريبية..."></textarea><button onclick="sendChat()">إرسال</button><p class="muted">المحادثة محلية للعرض فقط، وليست متصلة بموظف حقيقي.</p></div></section>
+<section id="tasks" class="page hide"><div class="panel"><h2>إدارة المهام</h2><div id="taskList"></div><h2 style="margin-top:18px">إنشاء مهمة</h2><input id="taskTitle" placeholder="عنوان المهمة"><select id="taskAssignee"></select><button onclick="addTask()">إضافة مهمة</button></div></section>
+<section id="platforms" class="page hide"><div class="panel"><h2>إدارة المنصات</h2><div class="item"><b>YouTube</b><p class="muted">غير متصل — يلزم ربط رسمي بحسابك.</p><span class="pill">غير مربوط</span></div><div class="item"><b>TikTok</b><p class="muted">غير متصل — يلزم ربط رسمي بحسابك.</p><span class="pill">غير مربوط</span></div><p class="muted">أي نشر فعلي لازم يتم من خلال واجهات المنصات الرسمية وبعد موافقتك.</p></div></section>
+<section id="wallet" class="page hide"><div class="panel"><h2>ABDO COIN (ABC)</h2><strong style="font-size:25px;color:#0b4da2">0 ABC</strong><p class="muted">نقاط افتراضية تجريبية فقط. لا يوجد شحن أو تحويل أو سحب أموال حقيقية.</p></div></section>
+<section id="settings" class="page hide"><div class="panel"><h2>إعدادات الحساب</h2><p id="accountEmail" class="muted"></p><p class="muted">معرّف الحساب التجريبي: ABDO-0001</p><button class="secondary" onclick="logout()">تسجيل الخروج</button></div></section>
+</div></section>
+</main><footer>ABDO SOCIAL AI · Demo v0.2</footer>
 <script>
-function enter(){const e=document.getElementById('email').value.trim();if(!e||!e.includes('@')){alert('اكتب بريدًا إلكترونيًا صحيحًا');return}let id=localStorage.getItem('abdo_demo_id');if(!id){id='ABDO-0001';localStorage.setItem('abdo_demo_id',id)}document.getElementById('welcome').textContent='أهلًا بك';document.getElementById('uid').textContent=id;document.getElementById('login').classList.add('hide');document.getElementById('dashboard').classList.remove('hide')}
+const staff=[{name:'مدير الفريق',role:'المدير العام'},{name:'موظف المحتوى',role:'صناعة المحتوى'},{name:'موظف المونتاج',role:'المونتاج'}];
+let tasks=[{title:'اقتراح أفكار فيديوهات جديدة',who:'موظف المحتوى',done:false},{title:'تجهيز نموذج مونتاج تجريبي',who:'موظف المونتاج',done:false}];
+let chats={};
+function enter(){let e=document.getElementById('email').value.trim();if(!e||!e.includes('@')){alert('اكتب بريد إلكتروني صحيح');return}localStorage.setItem('abdo_demo_email',e);document.getElementById('accountEmail').textContent='البريد: '+e;document.getElementById('login').classList.add('hide');document.getElementById('app').classList.remove('hide');renderAll()}
+function logout(){document.getElementById('app').classList.add('hide');document.getElementById('login').classList.remove('hide')}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.add('hide'));document.getElementById(id).classList.remove('hide');document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));btn.classList.add('active');if(id==='chat')renderChat()}
+function renderAll(){renderStaff();renderTasks();document.getElementById('staffCount').textContent=staff.length;document.getElementById('taskCount').textContent=tasks.filter(t=>!t.done).length}
+function renderStaff(){document.getElementById('staffList').innerHTML=staff.map(s=>'<div class="item"><b>'+esc(s.name)+'</b><div class="muted">'+esc(s.role)+'</div></div>').join('');let opts=staff.map(s=>'<option>'+esc(s.name)+'</option>').join('');document.getElementById('chatWho').innerHTML=opts;document.getElementById('taskAssignee').innerHTML=opts}
+function addStaff(){let n=document.getElementById('newName').value.trim(),r=document.getElementById('newRole').value;if(!n){alert('اكتب اسم الموظف');return}staff.push({name:n,role:r});document.getElementById('newName').value='';renderAll()}
+function renderTasks(){document.getElementById('taskList').innerHTML=tasks.map((t,i)=>'<div class="item"><b>'+esc(t.title)+'</b><p class="muted">المسؤول: '+esc(t.who)+' · '+(t.done?'مكتملة':'مفتوحة')+'</p><button class="secondary" onclick="toggleTask('+i+')">'+(t.done?'إعادة فتح':'تمت')+'</button></div>').join('');document.getElementById('taskCount').textContent=tasks.filter(t=>!t.done).length}
+function addTask(){let t=document.getElementById('taskTitle').value.trim(),w=document.getElementById('taskAssignee').value;if(!t){alert('اكتب عنوان المهمة');return}tasks.push({title:t,who:w,done:false});document.getElementById('taskTitle').value='';renderTasks()}
+function toggleTask(i){tasks[i].done=!tasks[i].done;renderTasks()}
+function renderChat(){let who=document.getElementById('chatWho').value;if(!who)return;let arr=chats[who]||[];document.getElementById('chatlog').innerHTML=arr.map(m=>'<div class="bubble '+(m.me?'me':'')+'">'+esc(m.text)+'<div class="tag">'+(m.me?'أنت':'رسالة تجريبية')+'</div></div>').join('');document.getElementById('chatlog').scrollTop=99999}
+function sendChat(){let who=document.getElementById('chatWho').value,t=document.getElementById('chatText').value.trim();if(!t)return;(chats[who]||(chats[who]=[])).push({text:t,me:true});document.getElementById('chatText').value='';renderChat()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 </script>
 </body></html>
