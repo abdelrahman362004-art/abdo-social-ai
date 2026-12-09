@@ -6,6 +6,8 @@
         android:usesCleartextTraffic="true"
         android:allowBackup="false"
         android:label="ABDO WiFi Manager"
+        android:icon="@drawable/ic_launcher"
+        android:roundIcon="@drawable/ic_launcher"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:supportsRtl="true">
         <activity android:name=".MainActivity" android:exported="true">
