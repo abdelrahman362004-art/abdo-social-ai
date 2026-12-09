@@ -5,7 +5,6 @@
     <application
         android:usesCleartextTraffic="true"
         android:allowBackup="false"
-        android:description="إدارة شبكة الواي فاي والراوتر"
         android:label="ABDO WiFi Manager"
         android:icon="@drawable/ic_launcher"
         android:roundIcon="@drawable/ic_launcher"
